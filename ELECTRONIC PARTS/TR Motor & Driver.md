@@ -9,7 +9,7 @@ project: ROBOCON 2026-27
 
 # TR Motor & Driver
 
-> **Related:** [[Electronics Overview]] | [[TR Parts List]] | [[Home]]
+> **Related:** [[Electronics Overview]] | [[TR Parts List]] | [[ROBOCON 2026-27/Home]]
 
 Motor: **TYHE TJX45RTZX8040** — planetary gear brushed DC motor (Robu.in) — ×6 units drive the TR wheels.
 
@@ -74,4 +74,4 @@ Derived: 288 RPM rated at a 100 mm wheel ≈ **1.5 m/s** (1.9 m/s no-load) — p
 ## Related
 - [[Electronics Overview]] — the full electronics plan
 - [[TR Parts List]] — where the 6 motors + drivers land in the requisition
-- [[Home]] — project index
+- [[ROBOCON 2026-27/Home]] — project index
