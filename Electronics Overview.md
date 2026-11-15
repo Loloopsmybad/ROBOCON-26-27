@@ -42,7 +42,7 @@ TR motor = TYHE TJX45RTZX8040: **12 V, rated 2.81 A (official Tyhe page; listing
 | **BTS7960 (IBT-2) ×4** | 43 A claimed, 5.5–27 V | cheapest; works with 3.3 V in practice — verify, add level shifter if flaky |
 | ~~L298N / L293D~~ | 2–3 A, dumps voltage as heat | **will not survive this motor** |
 
-**Steppers (NEMA 17 jacks):** DRV8825 with heatsink (1.5 A/phase) as minimum; **TB6600 (4 A)** comfortable for lifting duty. Set Vref to the motor's rated phase current.
+**Steppers (NEMA 17 jacks):** DRV8825 with heatsink (1.5 A/phase) as minimum; **TB6600 (4 A)** comfortable for lifting duty. Set Vref to the motor's rated phase current. **Voltage caveat:** TB6600's 9 V minimum vs DRV8825's 8.2 V — see the converter notes in §4 Power.
 
 ## 3. Sensors
 
@@ -69,7 +69,24 @@ Calibration source for all colour work: the RGB table in [[Game Field]].
 | Battery | **3S LiPo / Li-ion** (11.1 V nominal, 12.6 V full) straight into the 12 V motors — simplest and legal. 6S (22.2 V) only if headroom wanted, then buck down to 12 V |
 | Capacity | 4 motors × 2.81 A rated = **~11.3 A continuous** (stall spikes 20 A each) → 3S ≥ 5000 mAh, ≥ 30C LiPo, or Li-ion pack with ≥ 40 A BMS keeps comfortable headroom |
 | Distribution | main switch + **hardwired e-stop** cutting driver power/enable · ~40 A main fuse at battery + 10 A per motor leg + 20–25 A per MDD10A board (2 motors share one board input) · XT60/XT90 connectors |
-| Logic rail | dedicated **5 V buck ≥ 3 A** for ESP32/Pi — never tap logic off a driver's output |
+| Logic rail | dedicated **5 V buck ≥ 5 A (25 W)** for ESP32 + Pi 5 — never tap logic off a driver's output; Pi 5 brownouts under camera+Wi-Fi load are a classic failure, so size for 5 A |
+
+### Converters: what we do and don't need
+
+**Terminology first:** transformers are AC-only. On a battery you need **DC-DC converters** — "buck" (step-down) / "boost" (step-up). Ordering a "step-up transformer 12 V" gets you a useless 230 V mains brick.
+
+**Power tree:**
+```
+3S battery (11.1 V nom / 12.6 V full)
+ ├─→ 4 × MDD10A → 4 × 12 V motors      — direct, NO converter
+ ├─→ Stepper drivers (DRV8825/TB6600)  — direct, NO converter (caveat ↓)
+ └─→ 5 V buck (step-down) → ESP32 + Pi — the one converter we DO need
+```
+
+- **Motor rail — no converter, no boost.** 3S straight into 12 V motors is the plan (slight undervolt at nominal, +5 % at full charge). A boost to "restore" 12 V adds weight, ~10–15 % loss, and a failure point for a 7 % speed difference nobody notices in-match.
+- **Step-down — yes, one buck** for the 5 V logic rail (see Logic rail above).
+- **Steppers — direct from battery, mind the driver's minimum voltage:** DRV8825 min 8.2 V → safe even with 3S sagging to ~9.5 V under load ✅ · TB6600 min 9 V → sag can dip near/below that → brownout resets mid-lift ⚠️. Jacks turn slowly and need torque, not speed → 12 V is enough; **prefer DRV8825**, or run TB6600s only on a healthy battery.
+- **The one case a boost IS justified:** if bench tests show the jacks too weak/slow at 12 V (steppers step crisper at 24 V), add a small 12→24 V boost just for the stepper drivers — decide after testing, not before.
 | Noise control | 470–1000 µF at each driver input, separate logic/motor rails, flyback protection |
 | Wiring | 16–18 AWG motor runs · 12–14 AWG battery main |
 
