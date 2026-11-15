@@ -26,20 +26,20 @@ project: ROBOCON 2026-27
 
 | Robot | Controller | Why |
 |---|---|---|
-| **TR** | **ESP32 dev board** (×1) | manual or assisted-auto; enough PWM (LEDC 16 ch) for 6 DC motors + 3 steppers (step/dir); built-in Wi-Fi + BT for the remote |
+| **TR** | **ESP32 dev board** (×1) | manual or assisted-auto; enough PWM (LEDC 16 ch) for 4 DC motors + 3 steppers (step/dir); built-in Wi-Fi + BT for the remote |
 | **BR** | **Raspberry Pi 5 (or 4B) + ESP32 co-processor** | Pi = vision, navigation, mission state machine; ESP32 = realtime motor/stepper control + Freeze/Resume listener. Jetson Orin Nano only if budget allows — "no infinite money glitch" |
 
 Optional: an OpenMV H7 / ESP32-S3-CAM as a dedicated vision node for BR if the Pi's CPU budget gets tight.
 
-## 2. Drivers (TR: 6 DC + 3 steppers)
+## 2. Drivers (TR: 4 DC + 3 steppers)
 
-TR motor = TYHE TJX45RTZX8040: **12 V, rated 5 A, no-load 1 A, stall unlisted (plan 15–30 A)** → driver must do **≥ 10 A continuous** (2× rule). Full math in [[TR Motor & Driver]].
+TR motor = TYHE TJX45RTZX8040: **12 V, rated 2.81 A (official Tyhe page; listing said 5 A), no-load 0.76 A, stall 20 A confirmed** → driver must do **≥ 10 A continuous** (2× rule) with peak ≥ 20 A. Full math in [[TR Motor & Driver]].
 
 | Option | Rating | Notes |
 |---|---|---|
-| **Cytron MD10C R3 ×6** | 13 A cont / 30 A peak, 5–30 V | best fit per motor; happy with 3.3 V and 5 V logic |
-| **Cytron MDD10A ×3** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | 3 boards cover all 6 motors |
-| **BTS7960 (IBT-2) ×6** | 43 A claimed, 5.5–27 V | cheapest; works with 3.3 V in practice — verify, add level shifter if flaky |
+| **Cytron MD10C R3 ×4** | 13 A cont / 30 A peak, 5–30 V | best fit per motor; happy with 3.3 V and 5 V logic |
+| **Cytron MDD10A ×2** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | 2 boards cover all 4 motors |
+| **BTS7960 (IBT-2) ×4** | 43 A claimed, 5.5–27 V | cheapest; works with 3.3 V in practice — verify, add level shifter if flaky |
 | ~~L298N / L293D~~ | 2–3 A, dumps voltage as heat | **will not survive this motor** |
 
 **Steppers (NEMA 17 jacks):** DRV8825 with heatsink (1.5 A/phase) as minimum; **TB6600 (4 A)** comfortable for lifting duty. Set Vref to the motor's rated phase current.
@@ -67,8 +67,8 @@ Calibration source for all colour work: the RGB table in [[Game Field]].
 | Item | Choice |
 |---|---|
 | Battery | **3S LiPo / Li-ion** (11.1 V nominal, 12.6 V full) straight into the 12 V motors — simplest and legal. 6S (22.2 V) only if headroom wanted, then buck down to 12 V |
-| Capacity | 6 motors × 5 A rated = **30 A continuous** → 3S ≥ 5000 mAh, ≥ 30C LiPo, or Li-ion pack with ≥ 40 A BMS |
-| Distribution | main switch + **hardwired e-stop** cutting driver power/enable · ~40 A main fuse at battery + 10 A per driver · XT60/XT90 connectors |
+| Capacity | 4 motors × 2.81 A rated = **~11.3 A continuous** (stall spikes 20 A each) → 3S ≥ 5000 mAh, ≥ 30C LiPo, or Li-ion pack with ≥ 40 A BMS keeps comfortable headroom |
+| Distribution | main switch + **hardwired e-stop** cutting driver power/enable · ~40 A main fuse at battery + 10 A per motor leg + 20–25 A per MDD10A board (2 motors share one board input) · XT60/XT90 connectors |
 | Logic rail | dedicated **5 V buck ≥ 3 A** for ESP32/Pi — never tap logic off a driver's output |
 | Noise control | 470–1000 µF at each driver input, separate logic/motor rails, flyback protection |
 | Wiring | 16–18 AWG motor runs · 12–14 AWG battery main |
@@ -94,7 +94,7 @@ OLED status display · LEDs for robot state · buzzer · **hardwired e-stops (ma
 ## Build order (matches the team's new workflow — prototype → parts → CAD)
 
 1. One motor + MD10C + ESP32 on the bench: PWM ramp, stall-current test, winding resistance
-2. Full drivetrain bench: 6 motors wired, remote driving
+2. Full drivetrain bench: 4 motors wired, remote driving
 3. 3-stepper jack test with limit switches
 4. Integrate onto TR base; then BR autonomy stack (IMU + encoders first, camera second)
 
