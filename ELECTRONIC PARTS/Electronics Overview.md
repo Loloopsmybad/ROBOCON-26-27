@@ -40,12 +40,12 @@ TR motor = **Tauren TPG36555126000-19KE**: 12 V, 315 RPM, 2.5 N·m, built-in enc
 
 **Locked in the 11 Dec budget: Cytron MDD10A ×4** (₹3,000 each) — 10 A/channel continuous / ~30 A peak, ~5–25 V, 3.3 V/5 V logic. Comfortable for either motor; keep separate 10 A per-motor fuses until the Tauren stall current is measured. DRV8825 ×3 for the steppers (see §4 voltage caveat). L298N/L293D remain banned for this class of motor.
 
-| Option                         | Rating                            | Notes                                                                       |
-| ------------------------------ | --------------------------------- | --------------------------------------------------------------------------- |
-| **Cytron MD10C R3 ×6**         | 13 A cont / 30 A peak, 5–30 V     | best fit per motor; happy with 3.3 V and 5 V logic                          |
-| **Cytron MDD10A ×3** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | 3 boards cover all 6 motors                                                 |
-| **BTS7960 (IBT-2) ×6**         | 43 A claimed, 5.5–27 V            | cheapest; works with 3.3 V in practice — verify, add level shifter if flaky |
-| ~~L298N / L293D~~              | 2–3 A, dumps voltage as heat      | **will not survive this motor**                                             |
+| Option | Rating | Notes |
+|---|---|---|
+| **Cytron MDD10A ×4** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | **locked in budget** — 2 motors per board, 4 boards for 8 motors |
+| Cytron MD10C R3 ×8 | 13 A cont / 30 A peak, 5–30 V | alternative, one per motor; 3.3 V and 5 V logic |
+| BTS7960 (IBT-2) ×8 | 43 A claimed, 5.5–27 V | cheapest; works with 3.3 V in practice — verify per unit |
+| ~~L298N / L293D~~ | 2–3 A, dumps voltage as heat | **will not survive this motor** |
 
 **Steppers (NEMA 17 jacks):** DRV8825 with heatsink (1.5 A/phase) as minimum; **TB6600 (4 A)** comfortable for lifting duty. Set Vref to the motor's rated phase current. **Voltage caveat:** TB6600's 9 V minimum vs DRV8825's 8.2 V — see the converter notes in §4 Power.
 
