@@ -9,8 +9,8 @@ project: ROBOCON 2026-27
 
 # Requisitions & Budget — TR + BR
 
-> **Related:** [[Home]] | [[Design Sketchbook]] | [[Design Sketchbook]] | [[Electronics Overview]] | [[TR Motor & Driver]]
-> **Sources:** `REQUISETS/REQUISITES .csv` (updated 11 Dec) · [Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing)
+> **Related:** [[Home]] | [[Design Sketchbook]] | [[Electronics Overview]] | [[TR Motor & Driver]]
+> **Sources:** `REQUISETS/REQUISITES .csv` (synced to the live sheet) · [Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing)
 > This note **supersedes** the earlier TR-only requisition (which listed 4 × TYHE motors and priced only ₹8,200).
 
 ## Summary
@@ -18,8 +18,8 @@ project: ROBOCON 2026-27
 | Category | Line items | Subtotal |
 |---|---|---|
 | Mechanical & structural parts | 10 (sheet summary says 7) | **₹76,000** |
-| Electronic parts | 6 | **₹71,900** |
-| **GRAND TOTAL** | **13 (per sheet)** | **₹1,47,900** |
+| Electronic parts | 5 (sheet numbers skip #5) | **₹72,300** |
+| **GRAND TOTAL** | **12 (per sheet)** | **₹1,48,300** |
 
 ## 1. Mechanical & structural parts
 
@@ -41,13 +41,14 @@ project: ROBOCON 2026-27
 
 | # | Item | Price | Qty | Total | Notes |
 |---|---|---|---|---|---|
-| 1 | Motor driver — **Cytron MDD10A** dual-channel | ₹3,000 | 4 | ₹12,000 | 2 motors per board → **8 motors** |
-| 2 | Mecanum wheels — 100 mm | ₹3,100 | 4 | ₹12,400 | mecanum **chosen** over omni |
+| 1 | Motor driver — **Cytron MDD10A** dual-channel | ₹3,000 | 4 | ₹12,000 | 2 motors per board → **8 channels** (see open item) |
+| 2 | Mecanum wheels — 100 mm | ₹3,100 | 8 | ₹24,800 | mecanum **chosen** over omni |
 | 3 | Stepper driver — DRV8825 (heatsink) / TB6600 | ₹500 | 3 | ₹1,500 | |
 | 4 | **Teensy 4.1** development board | ₹5,000 | 2 | ₹10,000 | one per robot (replaces ESP32/Pi plan) |
-| 5 | Pro-Range 600 PPR 2-phase incremental rotary encoder | ₹2,000 | 10 | ₹20,000 | odometry |
-| 6 | **Tauren TPG36555126000-19KE** | ₹2,000 | 8 | ₹16,000 | 12 V, 315 RPM, 2.5 N·m, built-in encoder |
-| | **Total** | | | **₹71,900** | |
+| 6 | **Tauren TPG36555126000-19KE** | ₹2,000 | 12 | ₹24,000 | 12 V, 315 RPM, 2.5 N·m, **built-in encoder** |
+| | **Total** | | | **₹72,300** | |
+
+The separate **Pro-Range 600 PPR encoder** line (10 × ₹2,000) has been **removed from the sheet** — the Tauren motors' built-in encoders are now the intended odometry source.
 
 ## 3. Available in IIIT-D inventory (required, no cost)
 
@@ -57,16 +58,17 @@ Also listed in the new sketchbook: **LiPo charger**, tape, vernier calliper, spa
 
 ## 4. What changed since the first TR-only list
 
-- **Motors:** 4 × TYHE TJX45RTZX8040 → **8 × Tauren TPG36555126000-19KE** (₹2,000 each). Driver plan MDD10A ×2 → **×4**; the TYHE ramp-climb analysis in [[TR Motor & Driver]] stays useful as the selection method.
+- **Motors:** 4 × TYHE TJX45RTZX8040 → **12 × Tauren TPG36555126000-19KE** (₹2,000 each). Driver plan MDD10A ×2 → **×4**; the TYHE ramp-climb analysis in [[TR Motor & Driver]] stays useful as the selection method.
 - **Lifting:** separate NEMA 17 + screw rod + couplers → **6 × combined ACME NEMA 17 + 1000 mm screw rod**, plus **4 × linear actuators**.
 - **Controller:** ESP32 / Raspberry Pi plan → **2 × Teensy 4.1** — ⚠️ Teensy has **no radio**, so a legal Wi-Fi/BT/Zigbee module is still needed ([[Electronics Overview]]).
-- **New parts:** 100 × T-nuts (3030 profile confirmed), 8 × motor clamps, 8 × base-motor L-brackets, 10 × Pro-Range 600 PPR encoders.
+- **New parts:** 100 × T-nuts (3030 profile confirmed), 8 × motor clamps, 8 × base-motor L-brackets. Separate Pro-Range encoders dropped — the Tauren motors have built-in encoders.
 - **Acrylic / silicone:** 2 + 2 spare → 5 + 5.
-- **Wheels:** 100 mm mecanum ×4 kept — the mecanum-vs-omni question is now settled.
+- **Wheels:** 100 mm mecanum ×8 (up from 4) — the mecanum-vs-omni question is settled.
 
 ## 5. Open items
 
-- [ ] 8 Tauren motors vs 4 mecanum wheels — likely **4 for TR + 4 for BR**; confirm the allocation
+- [ ] ⚠️ **12 Tauren motors but 4 × MDD10A boards = 8 channels** — need 2 more boards (6 total) or some motors are spares; confirm before ordering
+- [ ] 12 motors vs 8 mecanum wheels — likely **6 per robot with spares**, or 4+4 drive + 4 climber/aux; confirm allocation
 - [ ] Add a legal radio module (Teensy has no Wi-Fi/BT) for TR remote + BR start/Freeze-Resume
 - [ ] Confirm Tauren rated/stall current from its datasheet (a listing says 0.8 A rated; verify before final fuse sizing)
 - [ ] 3 stepper drivers vs 6 ACME NEMA 17s — confirm whether 3 axes + spares
@@ -89,10 +91,9 @@ Also listed in the new sketchbook: **LiPo charger**, tape, vernier calliper, spa
 | L-bracket for base motor (₹390) | [Universal bracket — Robu](https://robu.in/product/universal-bracket-hd-ig-32-motor/) · [schematics PDF](https://trello.com/1/cards/6b1be5593051d7d74921ad82/attachments/6b1bebc6355c24e6c98abd1c/download/WSgZnJTEOy55bUgMJcnvnca9I3OrJCwe41fDpQo1.pdf) — official CAD unavailable |
 | Linear actuator (₹4,200) | [100 mm / 1500 N / 12 V actuator — Robu](https://robu.in/product/linear-actuator-stroke-length-100mm7mm-s1500n12v) · [actuator category](https://robu.in/product-category/linear-actuator/) |
 | Cytron MDD10A (₹3,000) | [Robu](https://robu.in/product/dual-channel-enhanced-13amp-dc-motor-driver-30a-peak) · [Robokits](https://robokits.co.in/motor-drives-drivers/cytron-dc-motor-drivers/cytron-dual-dc-motor-driver-5v-30v-10amp-mdd10a-original) |
-| Mecanum wheels 100 mm (₹3,100 ea) | [4-piece basic set — Robu](https://robu.in/product/a-set-of-100mm-aluminium-mecanum-wheels-basic-bush-type-rollers-4-pieces/) |
+| Mecanum wheels 100 mm (₹3,100 ea, 8 needed) | [4-piece basic set — Robu](https://robu.in/product/a-set-of-100mm-aluminium-mecanum-wheels-basic-bush-type-rollers-4-pieces/) — order 2 sets |
 | DRV8825 / TB6600 (₹500) | [DRV8825 with heatsink — Robu](https://robu.in/product/drv8825-stepper-motor-driver-aluminum-heat-sink-good-quality/) |
 | Teensy 4.1 (₹5,000) | [Teensy 4.1 — Robu](https://robu.in/product/buy-teensy-4-1-development-board) |
-| Pro-Range 600 PPR encoder (₹2,000) | [Robu](https://robu.in/product/incremental-optical-rotary-encoder-6002400-pulse-600-ppr/) |
 | Tauren TPG36555126000-19KE (₹2,000) | [Robodo](https://robodo.in/products/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke) · [Matha Electronics](https://mathaelectronics.com/product/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke) |
 
 ## Reference links (from the Trello board — [[Trello Board — Tasks]])

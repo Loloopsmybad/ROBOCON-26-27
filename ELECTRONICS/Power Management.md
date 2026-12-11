@@ -31,7 +31,7 @@ flowchart LR
   ES --> MF["40 A main fuse"]
   MF --> D["Distribution node (XT60)"]
   D --> F1["10 A fuse ×8 (per motor)"]
-  F1 --> M["4 × MDD10A → 8 × Tauren 12 V motors"]
+  F1 --> M["4 × MDD10A (8 channels) → 12 × Tauren motors — 2 more boards needed"]
   D --> F2["5 A fuse"]
   F2 --> ST["3 × DRV8825 → ACME NEMA 17 jacks"]
   D --> F3["3 A fuse"]
@@ -57,7 +57,7 @@ Battery (−) ──────────────────── commo
 
 | Branch | Load | Continuous estimate | Fuse |
 |---|---|---|---|
-| Drive motors | 8 × Tauren @ ~0.8 A rated (stall TBD) | ~6.4 A; measure after build | **10 A each** |
+| Drive motors | 12 × Tauren @ ~0.8 A rated (stall TBD) | ~9.6 A; measure after build | **10 A each** |
 | Stepper jacks | 3 × DRV8825 @ ~1.2 A | ~4 A | 5 A |
 | Logic | 2 × Teensy 4.1 + 10 encoders + sensors | ~1.5 A | 3 A |
 | **Total** | | **~12 A continuous** | **40 A main** (surges/stall headroom) |

@@ -14,7 +14,7 @@ project: ROBOCON 2026-27
 Motor: **TYHE TJX45RTZX8040** — planetary gear brushed DC motor (Robu.in) — **×4 units** drive the TR wheels (4-wheel mecanum X config).
 
 > [!warning] Fleet update (11 Dec) — new motor selected
-> The current requisition specs **8 × Tauren TPG36555126000-19KE** with **4 × MDD10A** drivers ([[Part List]]). The TYHE analysis below remains valid as the **selection method and ramp-climb study**; see [[#Fleet update (11 Dec) — Tauren TPG36555126000-19KE|the Tauren section]] for the new motor's specs.
+> The current requisition specs **12 × Tauren TPG36555126000-19KE** with **4 × MDD10A** drivers ([[Part List]]). The TYHE analysis below remains valid as the **selection method and ramp-climb study**; see [[#Fleet update (11 Dec) — Tauren TPG36555126000-19KE|the Tauren section]] for the new motor's specs.
 
 ## Motor specifications (from listing spec sheet)
 
@@ -132,7 +132,7 @@ The series is offered in **12 V and 24 V RS775 variants** — figures per varian
 
 ## Fleet update (11 Dec) — Tauren TPG36555126000-19KE
 
-The latest budget replaces the 4 × TYHE plan with **8 × Tauren** planetary gear motors with built-in single-channel encoders ([product page](https://mathaelectronics.com/product/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke)).
+The latest budget replaces the 4 × TYHE plan with **12 × Tauren** planetary gear motors with built-in single-channel encoders ([product page](https://mathaelectronics.com/product/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke)).
 
 | Spec | Value |
 |---|---|
@@ -145,11 +145,11 @@ The latest budget replaces the 4 × TYHE plan with **8 × Tauren** planetary gea
 | Encoder | built-in single-channel output → odometry without the separate Pro-Range units on these motors |
 | Stall current | not published — measure winding resistance on arrival |
 
-**Driver check:** 8 motors → **4 × MDD10A** (2 per board), 10 A continuous/channel. At 0.8 A rated that is enormous headroom; even with a stall current of several amps per motor the boards are comfortable. Keep the 10 A per-motor fuses until the real stall figure is measured, then right-size them.
+**Driver check:** the sheet lists **12 motors but only 4 × MDD10A** (2 channels per board = 8 channels). Either 4 motors are spares or **2 more boards are required** — flagged in [[Part List]]. Per channel, 10 A continuous is ample headroom for a ~0.8 A rated Tauren; keep 10 A per-motor fuses until the real stall figure is measured.
 
-**Motor count ambiguity:** 8 motors but only 4 mecanum wheels in the budget — likely **4 for TR + 4 for BR**. Confirm before finalising the wiring/controller pin map.
+**Motor count ambiguity:** 12 motors, 8 mecanum wheels, 8 driver channels — likely 4+4 drive plus spares/aux. Confirm before finalising the wiring/controller pin map.
 
 ## Related
 - [[Electronics Overview]] — the full electronics plan
-- [[Part List]] — where the 8 motors + drivers land in the requisition
+- [[Part List]] — where the 12 motors + drivers land in the requisition
 - [[Home]] — project index

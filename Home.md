@@ -29,23 +29,23 @@ project: ROBOCON 2026-27
 
 ### REQUISETS/ — parts & budget
 
-- [[Part List]] — **full budget: ₹1,47,900** (mechanical ₹76,000 + electronics ₹71,900), all 16 line items, product links, inventory items and open items
+- [[Part List]] — **full budget: ₹1,48,300** (mechanical ₹76,000 + electronics ₹72,300), all line items (10 mechanical + 5 electronic), product links, inventory items and open items
 - `REQUISETS/REQUISITES .csv` — the source sheet ([Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing))
 
 > [!warning] Open design questions (as of 11 Dec)
 > 1. **Sky Block flip** — rotating-clamp sketch exists, mechanism not engineered yet
 > 2. **BR climbing** — wheel-over-edge concept sketched; needs test
-> 3. **8 Tauren motors vs 4 wheels** — likely 4 TR + 4 BR, confirm allocation
+> 3. **12 Tauren motors vs 8 wheels and 8 driver channels** — spares or 4 more MDD10A boards?
 > 4. **Teensy has no radio** — add legal Wi-Fi/BT module for TR remote + BR start/Freeze-Resume
 > 5. **BR vision** — no camera/SBC in the budget yet; autonomy needs it
 
 > [!success] Locked decisions (11 Dec budget)
-> - **8 × Tauren TPG36555126000-19KE** (12 V, 315 RPM, 2.5 N·m, built-in encoder) + **4 × Cytron MDD10A** (2 motors/board)
-> - **4 × 100 mm mecanum wheels** (mecanum chosen over omni) · **2 × Teensy 4.1** controllers
+> - **12 × Tauren TPG36555126000-19KE** (12 V, 315 RPM, 2.5 N·m, built-in encoder) + **4 × Cytron MDD10A** (2 motors/board)
+> - **8 × 100 mm mecanum wheels** (mecanum chosen over omni) · **2 × Teensy 4.1** controllers
 > - **6 × ACME NEMA 17 + 1000 mm screw rod** and **4 × linear actuators** for lifting
 > - **3030 extrusion profile** confirmed by the 100 × T-nuts in the budget
 > - Power: **3S battery**, no boost, single **5 V/5 A buck** for logic (unchanged)
-> - Budget total: **₹1,47,900**; earlier 16 Nov TYHE analysis kept in [[TR Motor & Driver]] as the selection method
+> - Budget total: **₹1,48,300**; earlier 16 Nov TYHE analysis kept in [[TR Motor & Driver]] as the selection method
 
 ### MECHANICAL/ — structural parts
 
@@ -55,7 +55,7 @@ project: ROBOCON 2026-27
 ### ELECTRONICS/ — systems & power
 
 - [[Electronics Overview]] — full TR/BR electronics plan: brains, drivers, sensors, power, legal comms channels
-- [[TR Motor & Driver]] — 8 × Tauren fleet + the earlier 4 × TJX45RTZX8040 analysis kept as the selection method
+- [[TR Motor & Driver]] — 12 × Tauren fleet + the earlier 4 × TJX45RTZX8040 analysis kept as the selection method
 - [[Power Management]] — buildable power tree, wiring diagram, fuse/current budget, component links (Trello card #28; **design ready, not built**)
 
 ### DRAWINGS/ — source sketches (not notes)
@@ -82,8 +82,8 @@ project: ROBOCON 2026-27
 | Power limit | ≤ 24 V nominal battery, ≤ 42 V in circuits |
 | Radio | Wi-Fi / Zigbee / Bluetooth only; **no TR↔BR comms** |
 | E-stop | hardwired red button on both robots |
-| Budget | **₹1,47,900** — mechanical ₹76,000 + electronics ₹71,900 ([[Part List]]) |
-| Fleet | 8 × Tauren 12 V motors · 4 × MDD10A · 2 × Teensy 4.1 · 4 × 100 mm mecanum |
+| Budget | **₹1,48,300** — mechanical ₹76,000 + electronics ₹72,300 ([[Part List]]) |
+| Fleet | 12 × Tauren 12 V motors · 4 × MDD10A (8 channels — gap!) · 2 × Teensy 4.1 · 8 × 100 mm mecanum |
 | **Registration deadline** | **31 Dec 2026** |
 | **CAD + simulation submission** | **31 Jan 2027** ([board tasks](https://trello.com/b/2vJTUH8o/tasks)) |
 

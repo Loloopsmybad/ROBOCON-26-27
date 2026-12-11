@@ -36,13 +36,13 @@ Optional: an OpenMV H7 / ESP32-S3-CAM as a dedicated vision node for BR if a vis
 
 ## 2. Drivers (fleet: 8 DC + 3 steppers, 11 Dec budget)
 
-TR motor = **Tauren TPG36555126000-19KE**: 12 V, 315 RPM, 2.5 N·m, built-in encoder, rated current ~0.8 A (verify). 8 motors × 4 MDD10A boards (2 motors per board). Earlier TYHE TJX45RTZX8040 math (2.81 A rated / 20 A stall) is preserved in [[TR Motor & Driver]] as the selection method.
+TR motor = **Tauren TPG36555126000-19KE**: 12 V, 315 RPM, 2.5 N·m, built-in encoder, rated current ~0.8 A (verify). 12 motors × 4 MDD10A boards (**8 channels only — 2 more boards needed**; see [[Part List]]). Earlier TYHE TJX45RTZX8040 math (2.81 A rated / 20 A stall) is preserved in [[TR Motor & Driver]] as the selection method.
 
 **Locked in the 11 Dec budget: Cytron MDD10A ×4** (₹3,000 each) — 10 A/channel continuous / ~30 A peak, ~5–25 V, 3.3 V/5 V logic. Comfortable for either motor; keep separate 10 A per-motor fuses until the Tauren stall current is measured. DRV8825 ×3 for the steppers (see §4 voltage caveat). L298N/L293D remain banned for this class of motor.
 
 | Option | Rating | Notes |
 |---|---|---|
-| **Cytron MDD10A ×4** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | **locked in budget** — 2 motors per board, 4 boards for 8 motors |
+| **Cytron MDD10A ×4** (dual-ch) | 10 A cont/ch, ~30 A peak, ~5–25 V | **locked in budget** — 2 motors per board, 4 boards = 8 channels for 12 motors — ⚠️ gap, see [[Part List]] |
 | Cytron MD10C R3 ×8 | 13 A cont / 30 A peak, 5–30 V | alternative, one per motor; 3.3 V and 5 V logic |
 | BTS7960 (IBT-2) ×8 | 43 A claimed, 5.5–27 V | cheapest; works with 3.3 V in practice — verify per unit |
 | ~~L298N / L293D~~ | 2–3 A, dumps voltage as heat | **will not survive this motor** |
@@ -51,7 +51,7 @@ TR motor = **Tauren TPG36555126000-19KE**: 12 V, 315 RPM, 2.5 N·m, built-in enc
 
 ## 3. Sensors
 
-**TR (manual / assisted):** limit switches on clamp + jacks · ACS712 or INA226 current sensing per gripper (grip-closed detection) · **Pro-Range 600 PPR encoders ×10 in the budget** (11 Dec) + the Tauren motors' own built-in encoders — odometry is now funded for both robots.
+**TR (manual / assisted):** limit switches on clamp + jacks · ACS712 or INA226 current sensing per gripper (grip-closed detection) · the Tauren motors' **built-in encoders** — odometry is covered; the separate Pro-Range 600 PPR encoder line was removed from the latest sheet.
 
 **BR (fully autonomous — the real stack):**
 
@@ -74,7 +74,7 @@ Calibration source for all colour work: the RGB table in [[Game Field]].
 | Item | Choice |
 |---|---|
 | Battery | **3S LiPo / Li-ion** (11.1 V nominal, 12.6 V full) straight into the 12 V motors — simplest and legal. 6S (22.2 V) only if headroom wanted, then buck down to 12 V |
-| Capacity | Fleet worst case: 8 × Tauren at ~0.8 A rated ≈ **~6.4 A continuous** (stall unknown — measure); old 4 × TYHE case was 11.3 A + 20 A spikes. 3S ≥ 5000 mAh, ≥ 30C LiPo, or Li-ion pack with ≥ 40 A BMS keeps comfortable headroom either way |
+| Capacity | Fleet worst case: 12 × Tauren at ~0.8 A rated ≈ **~9.6 A continuous** (stall unknown — measure); old 4 × TYHE case was 11.3 A + 20 A spikes. 3S ≥ 5000 mAh, ≥ 30C LiPo, or Li-ion pack with ≥ 40 A BMS keeps comfortable headroom either way |
 | Distribution | main switch + **hardwired e-stop** cutting driver power/enable · ~40 A main fuse at battery + 10 A per motor leg + 20–25 A per MDD10A board (2 motors share one board input) · XT60/XT90 connectors |
 | Logic rail | dedicated **5 V buck ≥ 5 A (25 W)** for ESP32 + Pi 5 — never tap logic off a driver's output; Pi 5 brownouts under camera+Wi-Fi load are a classic failure, so size for 5 A |
 

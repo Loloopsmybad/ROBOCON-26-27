@@ -47,7 +47,7 @@ ROBOCON26-27/
 │   ├── Design Sketchbook.md       # both drawings merged, with images and dimensions
 │   └── Trello Board — Tasks.md    # 27 cards, deadlines, CAD/PCB/simulation tasks
 ├── REQUISETS/                     # parts & budget
-│   ├── Part List.md               # full BOM, ₹1,47,900, product links
+│   ├── Part List.md               # full BOM, ₹1,48,300, product links
 │   └── REQUISITES .csv            # source budget sheet
 ├── MECHANICAL/                    # structural parts
 │   ├── Aluminium Extrusion.md

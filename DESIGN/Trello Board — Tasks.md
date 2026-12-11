@@ -41,7 +41,7 @@ project: ROBOCON 2026-27
 | # | Card | Detail / link |
 |---|---|---|
 | 1 | Gazebo simulation map | card notes "maybe we'll shift to **MuJoCo**" — see [[Home]] ToDo on making the field map |
-| 2 | Finalize BR design along with measurements | checklist: different motors? · dimensions different from TR? · other parts/mods? → answers partly in [[Part List]] (8 motors question) and [[TR Motor & Driver]] |
+| 2 | Finalize BR design along with measurements | checklist: different motors? · dimensions different from TR? · other parts/mods? → answers partly in [[Part List]] (12 motors / driver-channel gap) and [[TR Motor & Driver]] |
 | 5 | Start working on PCB | no notes yet |
 | 10 | TR motor CAD unavailable | TPG36555126000-19KE has no CAD — a similar motor was used; **verify dimensions before simulation** ([motor page](https://robodo.in/products/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke)) |
 | 11 | Verify dimensions of the TR CAD file | see the dimension sheet in [[Design Sketchbook]] |
