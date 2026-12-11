@@ -22,24 +22,34 @@ project: ROBOCON 2026-27
 - [[Robot Regulations]] — size, weight, power, radio, safety & transport limits for TR and BR
 
 ### Design & Build Status
-- [[Design Sketchbook — 14 Nov]] — TR/BR sketches, process decisions, ToDo, open questions (source: `DRAWINGS/14_11_26.excalidraw`)
-- [[TR Parts List]] — TR requisition (source: `REQUISETS/REQUISITES - TR.csv`) — ₹12,300 known so far, prices pending
-- Drawing file: [[14_11_26.excalidraw]] · folders: `DRAWINGS/` (sketches), `REQUISETS/` (parts CSVs), `ELECTRONIC PARTS/`, `NON-ELECTRONIC PARTS/` (to be filled)
+- [[Design Sketchbook — 14 Nov]] — original TR/BR sketches, process decisions, ToDo, open questions (`DRAWINGS/14_11_26.excalidraw`)
+- [[Design Sketchbook — 11 Dec]] — expanded drawing + 4 new images: BR climb sequence, rotating clamp (Sky Block flip), TR views, hand-written dimensions (`DRAWINGS/2026-10-02-1817.excalidraw`)
+- [[TR Parts List]] — **updated full budget: ₹1,47,900** (mechanical ₹76,000 + electronics ₹71,900), sourced from `REQUISETS/REQUISITES .csv` and the [Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing)
+- [[Trello Board — Tasks]] — full board (27 cards, 7 lists) from [trello.com/b/2vJTUH8o/tasks](https://trello.com/b/2vJTUH8o/tasks), incl. CAD/PCB/simulation/assembly to-dos, reference links and **⚠️ 31 Dec registration + 31 Jan CAD/sim submission** deadlines
+- Folders: `DRAWINGS/` (sketches + `TR/`, `BR/` images), `REQUISETS/` (budget CSV), `ELECTRONIC PARTS/`, `NON-ELECTRONIC PARTS/`
 
-> [!warning] Open design questions (as of 14 Nov)
-> 1. **Sky Block flip/rotation mechanism** — the one unresolved issue
-> 2. **How will BR climb** — ramp vs stairs, mechanism TBD
-> 3. **Mecanum vs omni wheels** — cost decision
-> 4. **Block holding mechanism** — missing on TR, not ready on BR
-> 5. **Belt vs ball screw drive** for the lifting jacks
+> [!warning] Open design questions (as of 11 Dec)
+> 1. **Sky Block flip** — rotating-clamp sketch exists, mechanism not engineered yet
+> 2. **BR climbing** — wheel-over-edge concept sketched; needs test
+> 3. **8 Tauren motors vs 4 wheels** — likely 4 TR + 4 BR, confirm allocation
+> 4. **Teensy has no radio** — add legal Wi-Fi/BT module for TR remote + BR start/Freeze-Resume
+> 5. **BR vision** — no camera/SBC in the budget yet; autonomy needs it
+
+> [!success] Locked decisions (11 Dec budget)
+> - **8 × Tauren TPG36555126000-19KE** (12 V, 315 RPM, 2.5 N·m, built-in encoder) + **4 × Cytron MDD10A** (2 motors/board)
+> - **4 × 100 mm mecanum wheels** (mecanum chosen over omni) · **2 × Teensy 4.1** controllers
+> - **6 × ACME NEMA 17 + 1000 mm screw rod** and **4 × linear actuators** for lifting
+> - **3030 extrusion profile** confirmed by the 100 × T-nuts in the budget
+> - Power: **3S battery**, no boost, single **5 V/5 A buck** for logic (unchanged)
+> - Budget total: **₹1,47,900**; earlier 16 Nov TYHE analysis kept in [[TR Motor & Driver]] as the selection method
 
 ### Mechanical
 - [[Aluminium Extrusion]] — 2020/2040/3030/4040 T-slot profiles, weights, joining, CAD
 - [[L Bracket]] — 90° corner brackets for T-slot joints
 
 ### Electronics
-- [[Electronics Overview]] — full TR/BR electronics plan: brains, drivers, sensors, power, legal comms channels
-- [[TR Motor & Driver]] — TYHE TJX45RTZX8040 specs + driver selection (MD10C / MDD10A / BTS7960)
+- [[Electronics Overview]] — full TR/BR electronics plan: brains, drivers, sensors, power (no step-up needed · one 5 V/5 A logic buck · DRV8825-over-TB6600 voltage caveat), legal comms channels
+- [[TR Motor & Driver]] — **8 × Tauren TPG36555126000-19KE** (new fleet) + the earlier **4 × TJX45RTZX8040** analysis (2.81 A rated / 20 A stall, MDD10A ×2, ramp-climb math) kept as the selection method
 
 ### Software
 - *(firmware, control, vision notes go here — Game Field colours table is the starting point for HSV/RGB tuning)*
@@ -67,6 +77,10 @@ project: ROBOCON 2026-27
 | Power limit | ≤ 24 V nominal battery, ≤ 42 V in circuits |
 | Radio | Wi-Fi / Zigbee / Bluetooth only; **no TR↔BR comms** |
 | E-stop | hardwired red button on both robots |
+| Budget | **₹1,47,900** — mechanical ₹76,000 + electronics ₹71,900 ([[TR Parts List]]) |
+| Fleet | 8 × Tauren 12 V motors · 4 × MDD10A · 2 × Teensy 4.1 · 4 × 100 mm mecanum |
+| **Registration deadline** | **31 Dec 2026** |
+| **CAD + simulation submission** | **31 Jan 2027** ([board tasks](https://trello.com/b/2vJTUH8o/tasks)) |
 
 ## How to use this folder
 - Rules knowledge lives in the Game & Rules notes above; check the rulebook PDF itself for exact wording and field figures.
