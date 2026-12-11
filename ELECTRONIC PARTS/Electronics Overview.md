@@ -69,6 +69,8 @@ Calibration source for all colour work: the RGB table in [[Game Field]].
 
 ## 4. Power
 
+> **Build spec:** [[Power Management]] — full wiring diagram, fuse/current budget and component links for the not-yet-built power system (Trello card #28).
+
 | Item | Choice |
 |---|---|
 | Battery | **3S LiPo / Li-ion** (11.1 V nominal, 12.6 V full) straight into the 12 V motors — simplest and legal. 6S (22.2 V) only if headroom wanted, then buck down to 12 V |

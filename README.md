@@ -48,7 +48,7 @@ ROBOCON26-27/
 ├── robocon.md                     # scratchpad
 ├── DRAWINGS/                      # two .excalidraw files + TR/ and BR/ images
 ├── REQUISETS/                     # updated budget CSV
-├── ELECTRONIC PARTS/              # Electronics Overview.md, TR Motor & Driver.md
+├── ELECTRONIC PARTS/              # Electronics Overview.md, TR Motor & Driver.md, Power Management.md (design, not built)
 ├── NON-ELECTRONIC PARTS/          # Aluminium Extrusion.md, L Bracket.md
 └── ABU_Robocon_2027_Rulebook_V1.1-1.pdf
 ```

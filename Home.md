@@ -50,6 +50,7 @@ project: ROBOCON 2026-27
 ### Electronics
 - [[Electronics Overview]] — full TR/BR electronics plan: brains, drivers, sensors, power (no step-up needed · one 5 V/5 A logic buck · DRV8825-over-TB6600 voltage caveat), legal comms channels
 - [[TR Motor & Driver]] — **8 × Tauren TPG36555126000-19KE** (new fleet) + the earlier **4 × TJX45RTZX8040** analysis (2.81 A rated / 20 A stall, MDD10A ×2, ramp-climb math) kept as the selection method
+- [[Power Management]] — buildable power tree, wiring diagram, fuse/current budget, component links (Trello card #28; **design ready, not built**)
 
 ### Software
 - *(firmware, control, vision notes go here — Game Field colours table is the starting point for HSV/RGB tuning)*

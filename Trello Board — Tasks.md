@@ -53,7 +53,7 @@ project: ROBOCON 2026-27
 | 24 | Try to make a basic starter code for controller | Teensy 4.1 per budget — see [[Electronics Overview]] |
 | 25 | Schematic for overall component arrangement | component list is in the requisite sheet → [[TR Parts List]] |
 | 26 | Make map of the game for simulation in Gazebo | field dimensions: [[Game Field]] |
-| 28 | Power management system "!!! — No clue yet, suggestions open" | **suggested starting point below** |
+| 28 | Power management system "!!! — No clue yet, suggestions open" | **design ready, not built** → [[Power Management]] (power tree, wiring, fuses, component links); summary below |
 
 ## Done / RULE BOOK / New recruits
 
@@ -88,6 +88,7 @@ project: ROBOCON 2026-27
 - Board: https://trello.com/b/2vJTUH8o/tasks
 
 ## Related
+- [[Power Management]] — full design for card #28 (not built yet)
 - [[Home]] — project index
 - [[TR Parts List]] — BOM referenced by cards #15, #22, #25
 - [[Electronics Overview]] — electronics calculations (card #8) and power (card #28)
