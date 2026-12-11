@@ -5,7 +5,7 @@ Open these notes in Obsidian, preferably :)
 
 > **Event:** ABU Robocon 2027 — *"The Pursuit of Mustika Nusantara"*, Solo, Indonesia · contest day **29 Aug 2027**
 > **Deadlines:** **31 Dec 2026** registration · **31 Jan 2027** CAD models + simulations submission
-> **Entry point:** [[Home]] — links every rules, design, parts, electronics and task note
+> **Entry point:** [[Home]] — links every note, grouped by folder
 
 ## How to open the files in this repo
 
@@ -23,7 +23,7 @@ A `.excalidraw` file is JSON containing the drawing; Obsidian won't render it by
 - **In Obsidian (recommended):** Settings → **Community plugins** → disable Safe mode → **Browse** → search/install **Excalidraw** → enable it. Then double-click any `.excalidraw` file in the file explorer to open the editable canvas. Enable *Auto-export SVG/PNG* for previews.
 - **Without Obsidian:** [excalidraw.com](https://excalidraw.com) → **Open** → choose the `.excalidraw` file, then export PNG/SVG if needed.
 - **VS Code:** install the *Excalidraw* extension and open the file with it.
-- Exported PNG/JPG copies of the sketches live in `DRAWINGS/TR/` and `DRAWINGS/BR/` and are embedded in the sketchbook notes with `![[image.png]]`.
+- Exported PNG/JPG copies live in `DRAWINGS/TR/` and `DRAWINGS/BR/` and are embedded in [[Design Sketchbook]] with `![[image.png]]`.
 
 ### Other files
 
@@ -35,22 +35,28 @@ A `.excalidraw` file is JSON containing the drawing; Obsidian won't render it by
 
 ```
 ROBOCON26-27/
-├── Home.md                        # index of everything
-├── Game Overview.md
-├── Game Objects — Blocks and Mustika.md
-├── Game Field.md
-├── Scoring & Winning.md
-├── Robot Regulations.md
-├── TR Parts List.md               # full BOM + budget + product links (₹1,47,900)
-├── Trello Board — Tasks.md        # 27 cards, deadlines, CAD/PCB/simulation tasks
-├── Design Sketchbook — 14 Nov.md
-├── Design Sketchbook — 11 Dec.md  # expanded drawing + embedded images
-├── robocon.md                     # scratchpad
-├── DRAWINGS/                      # two .excalidraw files + TR/ and BR/ images
-├── REQUISETS/                     # updated budget CSV
-├── ELECTRONIC PARTS/              # Electronics Overview.md, TR Motor & Driver.md, Power Management.md (design, not built)
-├── NON-ELECTRONIC PARTS/          # Aluminium Extrusion.md, L Bracket.md
-└── ABU_Robocon_2027_Rulebook_V1.1-1.pdf
+├── Home.md                        # the only index — start here
+├── RULES/                         # game, objects, field, scoring, robot limits, rulebook PDF
+│   ├── Game Overview.md
+│   ├── Game Objects — Blocks and Mustika.md
+│   ├── Game Field.md
+│   ├── Scoring & Winning.md
+│   ├── Robot Regulations.md
+│   └── ABU_Robocon_2027_Rulebook_V1.1-1.pdf
+├── DESIGN/                        # sketches + task status
+│   ├── Design Sketchbook.md       # both drawings merged, with images and dimensions
+│   └── Trello Board — Tasks.md    # 27 cards, deadlines, CAD/PCB/simulation tasks
+├── REQUISETS/                     # parts & budget
+│   ├── Part List.md               # full BOM, ₹1,47,900, product links
+│   └── REQUISITES .csv            # source budget sheet
+├── MECHANICAL/                    # structural parts
+│   ├── Aluminium Extrusion.md
+│   └── L Bracket.md
+├── ELECTRONICS/                   # systems & power
+│   ├── Electronics Overview.md
+│   ├── TR Motor & Driver.md
+│   └── Power Management.md        # design ready, not built (Trello #28)
+└── DRAWINGS/                      # two .excalidraw sources + TR/ and BR/ images
 ```
 
 ## External sources

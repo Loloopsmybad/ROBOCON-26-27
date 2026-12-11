@@ -8,7 +8,7 @@ project: ROBOCON 2026-27
 
 # Electronics Overview — TR & BR
 
-> **Related:** [[ROBOCON 2026-27/Home]] | [[Robot Regulations]] | [[TR Parts List]] | [[TR Motor & Driver]]
+> **Related:** [[Home]] | [[Robot Regulations]] | [[Part List]] | [[TR Motor & Driver]]
 > Constraint source: Rulebook §11–12. Generic beginner advice distilled for **this** build — TR and BR specifics below.
 
 ## Hard rule constraints (these drive every choice)
@@ -135,6 +135,6 @@ OLED status display · LEDs for robot state · buzzer · **hardwired e-stops (ma
 ## Related
 - [[TR Motor & Driver]] — motor specs + driver math
 - [[Robot Regulations]] — the rules behind every choice above
-- [[TR Parts List]] — where these land in the requisition
+- [[Part List]] — where these land in the requisition
 - [[Game Field]] — colour table for sensor calibration
-- [[ROBOCON 2026-27/Home]] — project index
+- [[Home]] — project index

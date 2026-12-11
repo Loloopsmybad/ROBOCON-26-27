@@ -8,7 +8,7 @@ project: ROBOCON 2026-27
 
 # Trello Board — Tasks
 
-> **Related:** [[Home]] | [[TR Parts List]] | [[Design Sketchbook — 11 Dec]] | [[Electronics Overview]] | [[TR Motor & Driver]]
+> **Related:** [[Home]] | [[Part List]] | [[Design Sketchbook]] | [[Electronics Overview]] | [[TR Motor & Driver]]
 > **Board:** https://trello.com/b/2vJTUH8o/tasks · **Source:** exported JSON `C:\Users\Jay singh\Downloads\2vJTUH8o - tasks.json` (7 lists, 27 cards, checked 11 Dec 2026)
 
 > [!warning] Important dates (cards #3, #4)
@@ -32,8 +32,8 @@ project: ROBOCON 2026-27
 | # | Card | Detail |
 |---|---|---|
 | 7 | Making CAD of TR — refer CAD file on drive | card marked closed; file location in card #23 |
-| 8 | Calculations of required electronics parts of TR | see [[Electronics Overview]] and [[TR Parts List]] |
-| 16 | Finalising BR design | see [[Design Sketchbook — 11 Dec]] (climb + rotating clamp) |
+| 8 | Calculations of required electronics parts of TR | see [[Electronics Overview]] and [[Part List]] |
+| 16 | Finalising BR design | see [[Design Sketchbook]] (climb + rotating clamp) |
 | 23 | CAD File — Drive update here for new files | [Google Drive folder](https://drive.google.com/drive/folders/1o5QbbTIB_stw8QQmSDyFD5bGEEm7Wo7w?usp=sharing) |
 
 ## To Do
@@ -41,17 +41,17 @@ project: ROBOCON 2026-27
 | # | Card | Detail / link |
 |---|---|---|
 | 1 | Gazebo simulation map | card notes "maybe we'll shift to **MuJoCo**" — see [[Home]] ToDo on making the field map |
-| 2 | Finalize BR design along with measurements | checklist: different motors? · dimensions different from TR? · other parts/mods? → answers partly in [[TR Parts List]] (8 motors question) and [[TR Motor & Driver]] |
+| 2 | Finalize BR design along with measurements | checklist: different motors? · dimensions different from TR? · other parts/mods? → answers partly in [[Part List]] (8 motors question) and [[TR Motor & Driver]] |
 | 5 | Start working on PCB | no notes yet |
 | 10 | TR motor CAD unavailable | TPG36555126000-19KE has no CAD — a similar motor was used; **verify dimensions before simulation** ([motor page](https://robodo.in/products/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke)) |
-| 11 | Verify dimensions of the TR CAD file | see the dimension sheet in [[Design Sketchbook — 11 Dec]] |
+| 11 | Verify dimensions of the TR CAD file | see the dimension sheet in [[Design Sketchbook]] |
 | 12 | Make a separate final copy of both robots; join/combine static bodies for simulation import | — |
-| 13 | Set exact material of all parts in both robots | colour/material table in [[Game Field]]; budget in [[TR Parts List]] |
-| 14 | Clamp mechanism left to be installed in TR | card closed; refer measurement drawing ([[Design Sketchbook — 11 Dec]]) |
+| 13 | Set exact material of all parts in both robots | colour/material table in [[Game Field]]; budget in [[Part List]] |
+| 14 | Clamp mechanism left to be installed in TR | card closed; refer measurement drawing ([[Design Sketchbook]]) |
 | 15 | Install L-bracket in TR for base motors | [bracket](https://robu.in/product/universal-bracket-hd-ig-32-motor/) · [schematics PDF](https://trello.com/1/cards/6b1be5593051d7d74921ad82/attachments/6b1bebc6355c24e6c98abd1c/download/WSgZnJTEOy55bUgMJcnvnca9I3OrJCwe41fDpQo1.pdf) · official CAD unavailable → model a similar bracket for simulation ([[L Bracket]]) |
 | 21 | TR assembly is left | — |
 | 24 | Try to make a basic starter code for controller | Teensy 4.1 per budget — see [[Electronics Overview]] |
-| 25 | Schematic for overall component arrangement | component list is in the requisite sheet → [[TR Parts List]] |
+| 25 | Schematic for overall component arrangement | component list is in the requisite sheet → [[Part List]] |
 | 26 | Make map of the game for simulation in Gazebo | field dimensions: [[Game Field]] |
 | 28 | Power management system "!!! — No clue yet, suggestions open" | **design ready, not built** → [[Power Management]] (power tree, wiring, fuses, component links); summary below |
 
@@ -59,13 +59,13 @@ project: ROBOCON 2026-27
 
 | List | # | Card | Detail |
 |---|---|---|---|
-| Done | 9 | Design of TR | "look at the design file" → [[Design Sketchbook — 14 Nov]] / [[Design Sketchbook — 11 Dec]] |
-| Done | 22 | BOM is finalised | [budget Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing) → [[TR Parts List]] |
+| Done | 9 | Design of TR | "look at the design file" → [[Design Sketchbook]] / [[Design Sketchbook]] |
+| Done | 22 | BOM is finalised | [budget Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing) → [[Part List]] |
 | RULE BOOK | 27 | Rulebook PDF | attachment in Trello; local copy: [[ABU_Robocon_2027_Rulebook_V1.1-1.pdf]] |
 | New recruits | 17 | Read the PDF, come up with strategy | start with [[Game Overview]] + [[Scoring & Winning]] |
 | New recruits | 18 | Learn how to make PCB | card closed |
 | New recruits | 19 | Get started with using CAD software | — |
-| New recruits | 20 | How do you decide which parts to use? | start with [[TR Parts List]] + [[Robot Regulations]] |
+| New recruits | 20 | How do you decide which parts to use? | start with [[Part List]] + [[Robot Regulations]] |
 
 ## Suggested answer to card #28 — power management
 
@@ -90,6 +90,6 @@ project: ROBOCON 2026-27
 ## Related
 - [[Power Management]] — full design for card #28 (not built yet)
 - [[Home]] — project index
-- [[TR Parts List]] — BOM referenced by cards #15, #22, #25
+- [[Part List]] — BOM referenced by cards #15, #22, #25
 - [[Electronics Overview]] — electronics calculations (card #8) and power (card #28)
 - [[Game Field]] — dimensions for the simulation map (cards #1, #26)

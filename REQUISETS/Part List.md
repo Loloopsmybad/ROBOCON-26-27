@@ -9,7 +9,7 @@ project: ROBOCON 2026-27
 
 # Requisitions & Budget — TR + BR
 
-> **Related:** [[Home]] | [[Design Sketchbook — 14 Nov]] | [[Design Sketchbook — 11 Dec]] | [[Electronics Overview]] | [[TR Motor & Driver]]
+> **Related:** [[Home]] | [[Design Sketchbook]] | [[Design Sketchbook]] | [[Electronics Overview]] | [[TR Motor & Driver]]
 > **Sources:** `REQUISETS/REQUISITES .csv` (updated 11 Dec) · [Google Sheet](https://docs.google.com/spreadsheets/d/14QlX_KCAZNui5cAptNYZ7f0Z5InKQvl82F-7sBgHS4o/edit?usp=sharing)
 > This note **supersedes** the earlier TR-only requisition (which listed 4 × TYHE motors and priced only ₹8,200).
 
@@ -106,6 +106,6 @@ Also listed in the new sketchbook: **LiPo charger**, tape, vernier calliper, spa
 
 ## Related
 - [[Trello Board — Tasks]] — task board with BOM finalisation, CAD and simulation status
-- [[Design Sketchbook — 11 Dec]] — drawings and dimensions behind these parts
+- [[Design Sketchbook]] — drawings and dimensions behind these parts
 - [[Home]] — project index
 - [[Robot Regulations]] — size/weight limits this build must respect

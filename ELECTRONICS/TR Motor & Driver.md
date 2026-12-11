@@ -9,12 +9,12 @@ project: ROBOCON 2026-27
 
 # TR Motor & Driver
 
-> **Related:** [[Electronics Overview]] | [[TR Parts List]] | [[ROBOCON 2026-27/Home]]
+> **Related:** [[Electronics Overview]] | [[Part List]] | [[Home]]
 
 Motor: **TYHE TJX45RTZX8040** — planetary gear brushed DC motor (Robu.in) — **×4 units** drive the TR wheels (4-wheel mecanum X config).
 
 > [!warning] Fleet update (11 Dec) — new motor selected
-> The current requisition specs **8 × Tauren TPG36555126000-19KE** with **4 × MDD10A** drivers ([[TR Parts List]]). The TYHE analysis below remains valid as the **selection method and ramp-climb study**; see [[#Fleet update (11 Dec) — Tauren TPG36555126000-19KE|the Tauren section]] for the new motor's specs.
+> The current requisition specs **8 × Tauren TPG36555126000-19KE** with **4 × MDD10A** drivers ([[Part List]]). The TYHE analysis below remains valid as the **selection method and ramp-climb study**; see [[#Fleet update (11 Dec) — Tauren TPG36555126000-19KE|the Tauren section]] for the new motor's specs.
 
 ## Motor specifications (from listing spec sheet)
 
@@ -151,5 +151,5 @@ The latest budget replaces the 4 × TYHE plan with **8 × Tauren** planetary gea
 
 ## Related
 - [[Electronics Overview]] — the full electronics plan
-- [[TR Parts List]] — where the 8 motors + drivers land in the requisition
-- [[ROBOCON 2026-27/Home]] — project index
+- [[Part List]] — where the 8 motors + drivers land in the requisition
+- [[Home]] — project index

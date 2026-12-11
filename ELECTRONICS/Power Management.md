@@ -111,6 +111,6 @@ Battery (−) ──────────────────── commo
 ## Related
 - [[Electronics Overview]] — power tree context and voltage caveats
 - [[Trello Board — Tasks]] — card #28, the task this closes
-- [[TR Parts List]] — BOM (encoders, motors, drivers) this system powers
+- [[Part List]] — BOM (encoders, motors, drivers) this system powers
 - [[Robot Regulations]] — the rules behind every constraint above
 - [[Home]] — project index

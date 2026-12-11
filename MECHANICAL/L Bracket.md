@@ -9,7 +9,7 @@ project: ROBOCON 2026-27
 
 # L Bracket (90° Corner Bracket)
 
-> **Related:** [[ROBOCON 2026-27/Home]] | [[Aluminium Extrusion]] | [[robocon]]
+> **Related:** [[Home]] | [[Aluminium Extrusion]]
 
 Right-angle connector that bolts two T-slot extrusions together at 90° — the standard joint for building frames out of [[Aluminium Extrusion]].
 
@@ -47,5 +47,4 @@ Right-angle connector that bolts two T-slot extrusions together at 90° — the 
 
 ## Related
 - [[Aluminium Extrusion]] — the profiles these join
-- [[robocon]] — raw notes / idea inbox
-- [[ROBOCON 2026-27/Home]] — project index
+- [[Home]] — project index

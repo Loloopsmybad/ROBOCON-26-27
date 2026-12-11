@@ -9,7 +9,7 @@ project: ROBOCON 2026-27
 
 # Aluminium Extrusion (T-Slot Profiles)
 
-> **Related:** [[ROBOCON 2026-27/Home]] | [[L Bracket]] | [[robocon]]
+> **Related:** [[Home]] | [[L Bracket]]
 
 Modular framing system for the robot structure. Standardised aluminium profiles with T-slots on every face — everything bolts together with T-nuts and corner brackets, no welding, fully reconfigurable.
 
@@ -77,5 +77,4 @@ Modular framing system for the robot structure. Standardised aluminium profiles 
 
 ## Related
 - [[L Bracket]] — how the profiles join
-- [[robocon]] — raw notes / idea inbox
-- [[ROBOCON 2026-27/Home]] — project index
+- [[Home]] — project index
