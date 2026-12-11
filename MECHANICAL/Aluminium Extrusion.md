@@ -47,31 +47,6 @@ Modular framing system for the robot structure. Standardised aluminium profiles 
 | Cast corner cubes | Compact 3-axis corners | Cleanest look, costlier |
 | Splice / joiner plates | Extending length in-line | Weakest axis — avoid in primary structure |
 
-## Design notes for the robot
-
-- **4040** for the main chassis / spine (stiffness + motor mounts), **3030/2020** for superstructure and light brackets.
-- Slots run the full length → wire routing, sensor mounts and cable clips can be added or moved later without redesign.
-- Add **diagonal braces** — unbraced rectangular frames rack (collapse into a parallelogram) under side load.
-- Cut ends must be **deburred and faced flat** — skewed cuts produce misaligned joints.
-- Anodised looks cleaner, but raw extrusion is cheaper and fine for internal structure.
-
-## Pros / Cons vs alternatives
-
-| Property | T-slot extrusion | Steel square tube | Wood / ply |
-|---|---|---|---|
-| Modularity | fully bolt-on | welding/drilling | poor |
-| Weight | medium | heavy for same stiffness | light but weak |
-| Reuse next season | yes | no | no |
-| Cost | higher per kg | low | lowest |
-| Build precision | very high | low | low |
-
-## Key Takeaways
-
-- Profiles are named by cross-section: **2020 / 2040 / 3030 / 4040** (mm).
-- Slot size decides the fastener: ~6 mm → M4/M5, ~8 mm → M5, ~10 mm → M6/M8.
-- A 550 mm 3030 stick ≈ **0.5 kg** — a convenient tunable counterweight for the balancing mechanism.
-- Brackets + T-nuts keep the whole structure reversible and reconfigurable between seasons.
-
 ## References
 - [4040 profile CAD — GrabCAD](https://grabcad.com/library/4040-t-slot-aluminium-extrusion-profile-1)
 

@@ -36,12 +36,6 @@ Right-angle connector that bolts two T-slot extrusions together at 90° — the 
 - Chassis corners, cross-members, mounting plates, balancing-mechanism rails — anywhere two profiles meet at 90°.
 - Keep a stash of spare **T-nuts and cap screws** per bracket size — they vanish constantly during builds.
 
-## Key Takeaways
-
-- Match bracket size to profile size; **4-hole > 2-hole** for structure.
-- Two brackets per joint minimum.
-- M5 into a T-nut wants ~4–5 N·m — more just strips it.
-
 ## References
 - [20×20 corner bracket CAD — GrabCAD](https://grabcad.com/library/90-deg-corner-bracket-90-deg-for-20x20-profile-1)
 

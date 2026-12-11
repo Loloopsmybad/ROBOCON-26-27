@@ -25,54 +25,36 @@ project: ROBOCON 2026-27
 
 | # | Item | Price per piece | Qty | Total | Notes |
 |---|---|---|---|---|---|
-| 1 | Aluminium extrusion | ₹1,000 per 1000 mm | 70 cm × 6 pcs | ₹4,200 | T-nuts below confirm **3030 profile** ([[Aluminium Extrusion]]) |
-| 2 | L-brackets | ₹125 | 20 | ₹2,500 | T-slot joints ([[L Bracket]]) |
-| 3 | Custom 3-D-printed parts | — | as needed | — | **CiPD 3D printer** |
-| 4 | ACME NEMA 17 motor | ₹6,100 | 6 | ₹36,600 | combo: **NEMA 17 + 1000 mm screw rod** together |
-| 5 | Acrylic sheet | ₹1,000 per 18×13 inch × 3 mm | 5 | ₹5,000 | decks / panels |
-| 6 | Silicone sheet | ₹500 per 1 ft × 1 ft × 1 mm | 5 | ₹2,500 | gripper pads |
-| 7 | Motor clamp | ₹410 | 8 | ₹3,280 | |
-| 8 | T-nut for 3030 extrusion profile | ₹20 | 100 | ₹2,000 | confirms **3030** extrusion |
-| 9 | L-bracket for base motor | ₹390 | 8 | ₹3,120 | |
-| 10 | Linear actuator | ₹4,200 | 4 | ₹16,800 | |
+| 1 | [[Aluminium Extrusion]] | ₹1,000 per 1000 mm | 70 cm × 6 pcs | ₹4,200 | T-nuts below confirm **3030 profile** ([[Aluminium Extrusion]]) |
+| 2 | [[L Bracket]] | ₹125 | 20 | ₹2,500 | T-slot joints ([[L Bracket]]) |
+| 3 | [[Custom 3D Prints]] | — | as needed | — | **CiPD 3D printer** |
+| 4 | [[ACME NEMA 17 + 1000 mm Screw Rod]] | ₹6,100 | 6 | ₹36,600 | combo: **NEMA 17 + 1000 mm screw rod** together |
+| 5 | [[Acrylic Sheet]] | ₹1,000 per 18×13 inch × 3 mm | 5 | ₹5,000 | decks / panels |
+| 6 | [[Silicone Sheet]] | ₹500 per 1 ft × 1 ft × 1 mm | 5 | ₹2,500 | gripper pads |
+| 7 | [[Motor Clamp]] | ₹410 | 8 | ₹3,280 | |
+| 8 | [[T Nut for 3030]] | ₹20 | 100 | ₹2,000 | confirms **3030** extrusion |
+| 9 | [[L Bracket for Base Motor]] | ₹390 | 8 | ₹3,120 | |
+| 10 | [[Linear Actuator]] | ₹4,200 | 4 | ₹16,800 | |
 | | **Total** | | | **₹76,000** | |
 
 ## 2. Electronic parts
 
 | # | Item | Price | Qty | Total | Notes |
 |---|---|---|---|---|---|
-| 1 | Motor driver — **Cytron MDD10A** dual-channel | ₹3,000 | 4 | ₹12,000 | 2 motors per board → **8 channels** (see open item) |
-| 2 | Mecanum wheels — 100 mm | ₹3,100 | 8 | ₹24,800 | mecanum **chosen** over omni |
-| 3 | Stepper driver — DRV8825 (heatsink) / TB6600 | ₹500 | 3 | ₹1,500 | |
-| 4 | **Teensy 4.1** development board | ₹5,000 | 2 | ₹10,000 | one per robot (replaces ESP32/Pi plan) |
-| 6 | **Tauren TPG36555126000-19KE** | ₹2,000 | 12 | ₹24,000 | 12 V, 315 RPM, 2.5 N·m, **built-in encoder** |
+| 1 | [[Cytron MDD10A]] | ₹3,000 | 4 | ₹12,000 | 2 motors per board → **8 channels** (see open item) |
+| 2 | [[Mecanum Wheels 100mm]] | ₹3,100 | 8 | ₹24,800 | mecanum **chosen** over omni |
+| 3 | [[DRV8825 and TB6600]] | ₹500 | 3 | ₹1,500 | |
+| 4 | [[Teensy 4.1]] | ₹5,000 | 2 | ₹10,000 | one per robot (replaces ESP32/Pi plan) |
+| 6 | [[Tauren TPG36555126000-19KE]] | ₹2,000 | 12 | ₹24,000 | 12 V, 315 RPM, 2.5 N·m, **built-in encoder** |
 | | **Total** | | | **₹72,300** | |
 
 The separate **Pro-Range 600 PPR encoder** line (10 × ₹2,000) has been **removed from the sheet** — the Tauren motors' built-in encoders are now the intended odometry source.
 
 ## 3. Available in IIIT-D inventory (required, no cost)
 
-fasteners · wheel-to-motor hub · drill machine · hack saw · file · screw · grinder · multimeter · wire · connectors · servo motor · ultrasonic sensor · mounting for PCB and other stuff
+[[Fasteners and Screws]] · [[Wheel-to-Motor Hub]] · [[Workshop Tools]] (drill machine, hack saw, file, grinder, spanner set, plier) · [[Measuring Tools]] (multimeter, vernier calliper) · [[Electrical Supplies]] (wire, connectors) · [[Servo Motor]] · [[Ultrasonic Sensor]] · [[PCB Mounting]] · [[Charging and Consumables]] (LiPo charger, tape)
 
 Also listed in the new sketchbook: **LiPo charger**, tape, vernier calliper, spanner set, plier.
-
-## 4. What changed since the first TR-only list
-
-- **Motors:** 4 × TYHE TJX45RTZX8040 → **12 × Tauren TPG36555126000-19KE** (₹2,000 each). Driver plan MDD10A ×2 → **×4**; the TYHE ramp-climb analysis in [[TR Motor & Driver]] stays useful as the selection method.
-- **Lifting:** separate NEMA 17 + screw rod + couplers → **6 × combined ACME NEMA 17 + 1000 mm screw rod**, plus **4 × linear actuators**.
-- **Controller:** ESP32 / Raspberry Pi plan → **2 × Teensy 4.1** — ⚠️ Teensy has **no radio**, so a legal Wi-Fi/BT/Zigbee module is still needed ([[Electronics Overview]]).
-- **New parts:** 100 × T-nuts (3030 profile confirmed), 8 × motor clamps, 8 × base-motor L-brackets. Separate Pro-Range encoders dropped — the Tauren motors have built-in encoders.
-- **Acrylic / silicone:** 2 + 2 spare → 5 + 5.
-- **Wheels:** 100 mm mecanum ×8 (up from 4) — the mecanum-vs-omni question is settled.
-
-## 5. Open items
-
-- [ ] ⚠️ **12 Tauren motors but 4 × MDD10A boards = 8 channels** — need 2 more boards (6 total) or some motors are spares; confirm before ordering
-- [ ] 12 motors vs 8 mecanum wheels — likely **6 per robot with spares**, or 4+4 drive + 4 climber/aux; confirm allocation
-- [ ] Add a legal radio module (Teensy has no Wi-Fi/BT) for TR remote + BR start/Freeze-Resume
-- [ ] Confirm Tauren rated/stall current from its datasheet (a listing says 0.8 A rated; verify before final fuse sizing)
-- [ ] 3 stepper drivers vs 6 ACME NEMA 17s — confirm whether 3 axes + spares
-- [x] Product links collected from the Trello board (below)
 
 ## Product links — every BOM item
 

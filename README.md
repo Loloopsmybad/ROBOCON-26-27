@@ -49,13 +49,36 @@ ROBOCON26-27/
 ├── REQUISETS/                     # parts & budget
 │   ├── Part List.md               # full BOM, ₹1,48,300, product links
 │   └── REQUISITES .csv            # source budget sheet
-├── MECHANICAL/                    # structural parts
+├── MECHANICAL/                    # one note per mechanical part from the sheet
 │   ├── Aluminium Extrusion.md
-│   └── L Bracket.md
-├── ELECTRONICS/                   # systems & power
+│   ├── L Bracket.md
+│   ├── L Bracket for Base Motor.md
+│   ├── Custom 3D Prints.md
+│   ├── ACME NEMA 17 + 1000 mm Screw Rod.md
+│   ├── Acrylic Sheet.md
+│   ├── Silicone Sheet.md
+│   ├── Motor Clamp.md
+│   ├── T Nut for 3030.md
+│   └── Linear Actuator.md
+├── ELECTRONICS/                   # systems, power and one note per electronic part
 │   ├── Electronics Overview.md
 │   ├── TR Motor & Driver.md
-│   └── Power Management.md        # design ready, not built (Trello #28)
+│   ├── Power Management.md
+│   ├── Cytron MDD10A.md
+│   ├── Mecanum Wheels 100mm.md
+│   ├── DRV8825 and TB6600.md
+│   ├── Teensy 4.1.md
+│   └── Tauren TPG36555126000-19KE.md
+├── MISC/                          # items available in IIIT-D inventory + sketchbook misc
+│   ├── Fasteners and Screws.md
+│   ├── Wheel-to-Motor Hub.md
+│   ├── Workshop Tools.md
+│   ├── Measuring Tools.md
+│   ├── Electrical Supplies.md
+│   ├── Servo Motor.md
+│   ├── Ultrasonic Sensor.md
+│   ├── PCB Mounting.md
+│   └── Charging and Consumables.md
 └── DRAWINGS/                      # two .excalidraw sources + TR/ and BR/ images
 ```
 

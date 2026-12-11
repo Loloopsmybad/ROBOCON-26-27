@@ -100,14 +100,6 @@ Battery (−) ──────────────────── commo
 - Check balance-lead polarity before connecting; no tape-damaged or swollen packs.
 - Keep motor and logic rails separate at the distribution node; common ground only at the star point.
 
-## 8. Open decisions before procurement
-
-- [ ] Measure Tauren stall current → confirm 10 A per-motor fuses
-- [ ] One pack mounted + one spare per robot, or more for a full test day?
-- [ ] E-stop kills everything (current plan) or motor rails only?
-- [ ] BR: 6S (22.2 V nominal) stepper rail later if the jacks are too weak at 12 V — still legal, decide after bench tests
-- [ ] Final battery brand/capacity and charger model
-
 ## Related
 - [[Electronics Overview]] — power tree context and voltage caveats
 - [[Trello Board — Tasks]] — card #28, the task this closes

@@ -61,7 +61,7 @@ Game rule recap: **TR never leaves the ground except the Transfer Area** (1000 �
 | Driver | Rating | Verdict |
 |---|---|---|
 | **Cytron MD10C R3** | 13 A cont / 30 A peak, 5–30 V, 3.3 & 5 V logic | best single-motor fit — one per motor |
-| **Cytron MDD10A** (dual) | 10 A cont per ch / 30 A peak, ~5–25 V | **recommended — 2 motors per board, only 2 boards for all 4** |
+| **Cytron MDD10A** (dual) | 10 A cont per ch / 30 A peak, ~5–25 V | 2 motors per board |
 | **BTS7960 (IBT-2)** | 43 A claimed, 5.5–27 V | cheapest single-motor; 3.3 V usually works — verify per unit |
 | ~~L298N / L293D~~ | 2–3 A, huge voltage drop as heat | **do not use** — will overheat/fail |
 
@@ -122,32 +122,6 @@ The series is offered in **12 V and 24 V RS775 variants** — figures per varian
 - **Do not overvolt.** 13–15 V brief = tolerable but eats brush life; 18–24 V = winding overheating, brush arcing, stripped planetary gears — failure in minutes to hours. The rulebook caps battery nominal at 24 V, but **12 V is this motor's practical limit**.
 - Need more top speed? The correct fix is a **lower gear-ratio variant of the same TYHE series** — not overvolting. Higher speed = less torque available for the same current.
 - A 3S battery (11.1 V nominal, 12.6 V full) is fine: slight undervolt at nominal, brief +5 % at full charge, sag under load keeps the motor at or below 12 V.
-
-## Key Takeaways
-
-- 2.81 A rated → **≥ 10 A continuous driver**, peak ≥ 20 A stall: **MDD10A ×2 (2 motors/board) recommended**, MD10C / BTS7960 also fit; L298N/L293D are out.
-- Speed = voltage (PWM duty); torque cost = current. Overvolting trades motor life for speed — the wrong trade.
-- 12 V motors → **3S battery**, not 24 V.
-- Verify the variant: this TYHE family spans 74 N·cm/125 RPM to 96 N·cm/365 RPM — match the sheet to the exact SKU ordered.
-
-## Fleet update (11 Dec) — Tauren TPG36555126000-19KE
-
-The latest budget replaces the 4 × TYHE plan with **12 × Tauren** planetary gear motors with built-in single-channel encoders ([product page](https://mathaelectronics.com/product/planetary-gear-dc-motor-with-encoder-12v-315-rpm-2-5-n-m-torque-tpg36555126000-19ke)).
-
-| Spec | Value |
-|---|---|
-| Model | TPG36555126000-19KE (36 mm gearbox, **19:1**) |
-| Operating voltage | **12 V DC** |
-| Rated speed / torque | **315 RPM · 2.5 N·m** (page bullet says 5 N·m — title/description say 2.5 N·m; verify) |
-| Rated current | **0.8 A** per one listing (verify on datasheet) |
-| Shaft | 8 mm, D-type, 20 mm |
-| Weight | ~500 g |
-| Encoder | built-in single-channel output → odometry without the separate Pro-Range units on these motors |
-| Stall current | not published — measure winding resistance on arrival |
-
-**Driver check:** the sheet lists **12 motors but only 4 × MDD10A** (2 channels per board = 8 channels). Either 4 motors are spares or **2 more boards are required** — flagged in [[Part List]]. Per channel, 10 A continuous is ample headroom for a ~0.8 A rated Tauren; keep 10 A per-motor fuses until the real stall figure is measured.
-
-**Motor count ambiguity:** 12 motors, 8 mecanum wheels, 8 driver channels — likely 4+4 drive plus spares/aux. Confirm before finalising the wiring/controller pin map.
 
 ## Related
 - [[Electronics Overview]] — the full electronics plan

@@ -53,7 +53,7 @@ project: ROBOCON 2026-27
 | 24 | Try to make a basic starter code for controller | Teensy 4.1 per budget — see [[Electronics Overview]] |
 | 25 | Schematic for overall component arrangement | component list is in the requisite sheet → [[Part List]] |
 | 26 | Make map of the game for simulation in Gazebo | field dimensions: [[Game Field]] |
-| 28 | Power management system "!!! — No clue yet, suggestions open" | **design ready, not built** → [[Power Management]] (power tree, wiring, fuses, component links); summary below |
+| 28 | Power management system "!!! — No clue yet, suggestions open" | [[Power Management]] |
 
 ## Done / RULE BOOK / New recruits
 
@@ -66,17 +66,6 @@ project: ROBOCON 2026-27
 | New recruits | 18 | Learn how to make PCB | card closed |
 | New recruits | 19 | Get started with using CAD software | — |
 | New recruits | 20 | How do you decide which parts to use? | start with [[Part List]] + [[Robot Regulations]] |
-
-## Suggested answer to card #28 — power management
-
-> [!tip] Starting point for the power tree
-> - **Battery:** 3S LiPo / Li-ion (11.1 V nominal / 12.6 V full) — legal (≤ 24 V nominal) and feeds the 12 V motors directly. See [[Electronics Overview]] §4.
-> - **Main protection:** master switch + **hardwired red e-stop** (mandatory, §12.2), ~40 A main fuse, XT60 connectors, 12–14 AWG battery cable.
-> - **Per-motor protection:** 10 A fuse per motor leg (right-size once Tauren stall current is measured), 470–1000 µF across each MDD10A input.
-> - **Logic rail:** one **5 V / ≥5 A buck** for the Teensy + sensors — never tap logic off a motor driver.
-> - **Charging:** LiPo balance charger (also in the sketchbook's misc-parts list), charge at 1C, store at 3.8 V/cell.
-> - **Do not:** use lead-acid (banned), nRF24/LoRa radios (banned), or boost the motor rail — none are needed.
-> - **Open:** BR may need a separate 6S rail later if the stepper jacks prove weak at 12 V — decide after bench tests.
 
 ## Reference links collected from the board
 
